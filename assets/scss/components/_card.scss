@@ -1,0 +1,27 @@
+@use '../abstracts/variables';
+@use '../abstracts/functions';
+@use '../abstracts/placeholders';
+@use '../abstracts/tokens';
+
+.card {
+  @extend %box-base;
+
+  &__title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &--base {
+    color: map-get(tokens.$colors, 'neutral', 'gray-500');
+  }
+
+  &--primary {
+    color: map-get(tokens.$colors, 'neutral', 'gray-100');
+    background-color: map-get(tokens.$colors, 'primary', 'base');
+  }
+
+  &--success {
+    color: map-get(tokens.$colors, 'neutral', 'gray-100');
+    background-color: map-get(tokens.$colors, 'feedback', 'success');
+  }
+}

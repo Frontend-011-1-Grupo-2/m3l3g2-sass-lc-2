@@ -1,0 +1,7 @@
+// Recibe una cantidad de columnas y el total de columnas (12 por defecto)
+@function calculate-width($col, $total: 12) {
+  // Hacer una division
+  // percentage convierte el numero de la division a un porcentaje (css no entiende decimales)
+  // 0.5 -> 50%
+  @return percentage($col / $total);
+}

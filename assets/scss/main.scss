@@ -1,0 +1,21 @@
+// main.scss Manifest file
+
+// abstracts
+@use './abstracts/functions';
+@use './abstracts/mixins';
+@use './abstracts/variables';
+@use './abstracts/placeholders';
+
+// vendors
+
+// base
+
+// layout
+@use './layout/grid';
+
+// components
+@use './components/card';
+
+// pages
+
+// themes

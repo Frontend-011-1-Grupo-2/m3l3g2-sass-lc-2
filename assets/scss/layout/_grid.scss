@@ -1,0 +1,31 @@
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+@use '../abstracts/functions';
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+// Columnas default
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    // calculate-width tiene el segndo argumento por defecto 12
+    // Restamos el valor del gap para que no desborde
+    width: calc(#{functions.calculate-width($i)} - 4px);
+  }
+}
+
+// Columnas responsivas
+@each $breakpoint, $value in variables.$breakpoints {
+  @include mixins.respond-to($breakpoint) {
+    @for $i from 1 through 12 {
+      .col-#{$breakpoint}-#{$i} {
+        // calculate-width tiene el segndo argumento por defecto 12
+        // Restamos el valor del gap para que no desborde
+        width: calc(#{functions.calculate-width($i)} - 4px);
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@use './variables';
+// Mixin para media queries responsive
+// @mixin respond-to($breakpoint) {
+//   @if $breakpoint == small {
+//     @media (min-width: 576px) {
+//       @content;
+//     }
+//   } @else if $breakpoint == medium {
+//     @media (min-width: 768px) {
+//       @content;
+//     }
+//   } @else if $breakpoint == large {
+//     @media (min-width: 992px) {
+//       @content;
+//     }
+//   } @else if $breakpoint == xlarge {
+//     @media (min-width: 1200px) {
+//       @content;
+//     }
+//   }
+// }
+
+@mixin respond-to($breakpoint) {
+  // 1. Obtener el valor del mapa de btrakpoints (ej: medium era 768px)
+  $value: map-get(variables.$breakpoints, $breakpoint);
+
+  // 2. Comprobar que exista un valor antes de crear media query
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  }
+}

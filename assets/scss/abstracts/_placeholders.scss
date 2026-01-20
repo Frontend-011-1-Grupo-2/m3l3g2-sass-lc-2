@@ -1,0 +1,9 @@
+// Simbolo % sirve para guardar un estilo como boceto o molde
+// No queremos que aparezca en el css final hasta que se necesite su uso
+// Se usa con @extend
+
+%box-base {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background-color: #fff;
+}
